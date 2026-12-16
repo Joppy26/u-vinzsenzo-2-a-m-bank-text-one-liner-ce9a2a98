@@ -14,8 +14,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
+// Revision craft note: splitting the balance and the rent deadline into
+// clipped fragments mimics the terse cadence of a real bank alert, so the
+// voice break at the end hits harder. Swapping the static label "I am a
+// witness" for the active "I will testify" gives the account a decision
+// and a threat, not just a new title. The merchant name, exact amounts,
+// and 2:03 a.m. timestamp stay because that specificity sells the scene.
 const entry =
-  "Alert: $47.99 to GLOWING MOON LAMP LLC at 2:03 a.m. Balance $11.42, rent due Friday. I am no longer your bank account. I am a witness for the prosecution.";
+  "Alert: $47.99 to GLOWING MOON LAMP LLC at 2:03 a.m. Balance: $11.42. Rent due Friday. I am no longer your bank account. I will testify for the prosecution.";
 
 const chars = [...entry].length;
 if (chars < 1 || chars > 179 || entry.trim().length === 0) {
